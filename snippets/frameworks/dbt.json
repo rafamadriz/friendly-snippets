@@ -1,0 +1,90 @@
+{
+    "ref": {
+        "prefix": "ref",
+        "body": ["{{ ref('${1:model}') }}"],
+        "description": "Reference a model"
+    },
+    "source": {
+        "prefix": "source",
+        "body": ["{{ source('${1:source}', '${2:table}') }}"],
+        "description": "Reference a source table"
+    },
+    "config": {
+        "prefix": "config",
+        "body": [
+            "{{ config(materialized='${1|view,table,incremental,ephemeral|}') }}",
+            "$0"
+        ],
+        "description": "Set the model's materialization"
+    },
+    "incremental": {
+        "prefix": "incremental",
+        "body": [
+            "{{",
+            "\tconfig(",
+            "\t\tmaterialized='incremental',",
+            "\t\tunique_key='${1:id}'",
+            "\t)",
+            "}}",
+            "$0"
+        ],
+        "description": "Configure an incremental model"
+    },
+    "is_incremental": {
+        "prefix": "is_incremental",
+        "body": [
+            "{% if is_incremental() %}",
+            "where ${1:updated_at} > (select max($1) from {{ this }})",
+            "{% endif %}",
+            "$0"
+        ],
+        "description": "Filter an incremental run to new rows"
+    },
+    "refcte": {
+        "prefix": "refcte",
+        "body": [
+            "${1:name} as (",
+            "",
+            "\tselect * from {{ ref('${2:model}') }}",
+            "",
+            "),",
+            "$0"
+        ],
+        "description": "Import a model as a CTE"
+    },
+    "sourcecte": {
+        "prefix": "sourcecte",
+        "body": [
+            "${1:source} as (",
+            "",
+            "\tselect * from {{ source('${2:source}', '${3:table}') }}",
+            "",
+            "),",
+            "$0"
+        ],
+        "description": "Import a source table as a CTE"
+    },
+    "model": {
+        "prefix": "model",
+        "body": [
+            "with",
+            "",
+            "${1:name} as (",
+            "",
+            "\tselect * from {{ ref('${2:model}') }}",
+            "",
+            "),",
+            "",
+            "${3:final} as (",
+            "",
+            "\tselect",
+            "\t\t$0",
+            "\tfrom $1",
+            "",
+            ")",
+            "",
+            "select * from $3"
+        ],
+        "description": "Start a model with an import CTE and a final select"
+    }
+}

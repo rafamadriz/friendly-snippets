@@ -654,6 +654,10 @@
             {
                 "language": "zig",
                 "path": "./snippets/zig.json"
+            },
+            {
+                "language": "dbt",
+                "path": "./snippets/frameworks/dbt.json"
             }
         ]
     }
