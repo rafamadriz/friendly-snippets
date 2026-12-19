@@ -55,7 +55,7 @@
         "body": [
             "",
             "public get ${1:value}() : ${2:string} {",
-            "\t${3:return $0}",
+            "\t${3:return} $0",
             "}",
             ""
         ],
