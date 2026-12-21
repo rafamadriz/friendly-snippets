@@ -307,7 +307,7 @@
     },
     "match": {
         "prefix": "match",
-        "body": ["match ${1:expr} {}"],
+        "body": ["match ${1:expr} {", "    ${2:pattern} => ${3:todo!()},", "}"],
         "description": "match … { … }"
     },
     "mod-block": {
